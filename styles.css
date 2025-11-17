@@ -1,0 +1,366 @@
+/* Variables de Color */
+:root {
+    --color-primary-orange: #ff5a30; /* El naranja característico de Rappi */
+    --color-secondary-dark: #333;
+    --color-background-light: #f9f9f9;
+    --color-text-dark: #2c3e50;
+    --color-border-grey: #ddd;
+    --color-white: #ffffff;
+}
+
+/* Base y Tipografía */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--color-text-dark);
+    background-color: var(--color-background-light);
+    transition: background-color 0.3s;
+}
+
+h1, h2, h3 {
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+h1 { font-size: 2em; }
+h2 { font-size: 1.7em; margin-bottom: 1em; }
+h3 { font-size: 1.3em; }
+
+p, li {
+    font-size: 1em;
+    margin-bottom: 1em;
+}
+
+a {
+    color: var(--color-primary-orange);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Estructura Principal */
+.container {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem;
+    gap: 2rem;
+}
+
+.main-content {
+    flex-grow: 1;
+    min-width: 0; /* Permite que el contenido se reduzca */
+}
+
+/* Header */
+.main-header {
+    background-color: var(--color-secondary-dark);
+    color: var(--color-white);
+    padding: 1rem 0;
+    border-bottom: 5px solid var(--color-primary-orange);
+}
+
+.header-content, .main-nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-title {
+    font-size: 1.5em;
+    font-weight: 900;
+    margin: 0.5em 0;
+    color: var(--color-white);
+}
+
+.author-name {
+    font-size: 1em;
+    font-weight: 300;
+    margin: 0.5em 0;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+}
+
+.main-nav a {
+    color: var(--color-white);
+    font-weight: 500;
+    padding: 0.5rem 0.5rem;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.main-nav a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    text-decoration: none;
+}
+
+/* Hero Section */
+.hero {
+    background-color: var(--color-primary-orange);
+    color: var(--color-white);
+    text-align: center;
+    padding: 2rem 1rem;
+    margin-bottom: 2rem;
+}
+
+.hero-subtitle {
+    font-size: 1.4em;
+    font-weight: 300;
+    margin: 0;
+}
+
+/* Contenido General */
+section {
+    padding: 1.5rem 0;
+}
+
+.section-separator {
+    border: 0;
+    height: 1px;
+    background-color: var(--color-border-grey);
+    margin: 2rem 0;
+}
+
+.section-heading {
+    color: var(--color-primary-orange);
+    border-bottom: 2px solid var(--color-border-grey);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Estilo para las 4P */
+.p-item {
+    display: flex;
+    flex-direction: column; /* Por defecto en móvil */
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background-color: var(--color-white);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.p-item:nth-child(even) {
+    background-color: #fefefe; /* Un blanco sutilmente diferente */
+}
+
+.p-image-wrapper {
+    flex-shrink: 0;
+    width: 100%;
+}
+
+.p-image {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.p-title {
+    color: var(--color-secondary-dark);
+    margin-top: 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px dashed var(--color-border-grey);
+}
+
+.p-list {
+    list-style: disc;
+    margin-left: 1.5rem;
+    padding-left: 0;
+}
+
+.p-list li {
+    margin-bottom: 0.5em;
+}
+
+/* Secciones de Marketing y Fidelización */
+.content-block {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    background-color: var(--color-white);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.content-image-wrapper {
+    flex-shrink: 0;
+    width: 100%;
+}
+
+.content-image {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+/* Sidebar */
+.sidebar {
+    display: none; /* Oculto por defecto en móvil */
+    flex-direction: column;
+    width: 300px; /* Ancho fijo en desktop */
+    padding: 1.5rem;
+    background-color: var(--color-white);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    height: fit-content;
+    position: sticky;
+    top: 1rem; /* Fija la sidebar en el viewport */
+}
+
+.sidebar-heading {
+    color: var(--color-secondary-dark);
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--color-primary-orange);
+    padding-bottom: 0.5rem;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.sidebar-nav li {
+    margin-bottom: 0.5rem;
+}
+
+.sidebar-nav a {
+    display: block;
+    padding: 0.4rem 0.5rem;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.sidebar-nav a:hover {
+    background-color: rgba(255, 90, 48, 0.1); /* Naranja transparente */
+    text-decoration: none;
+}
+
+.sidebar-note {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border-grey);
+    font-size: 0.9em;
+}
+
+/* Footer */
+.main-footer {
+    background-color: var(--color-secondary-dark);
+    color: var(--color-white);
+    text-align: center;
+    padding: 1rem 1rem;
+    font-size: 0.85em;
+    margin-top: 2rem;
+}
+
+/* Media Query para Desktop (> 800px) */
+@media (min-width: 800px) {
+    /* Layout principal de dos columnas */
+    .container {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        gap: 2rem;
+        align-items: start;
+    }
+
+    .main-content {
+        grid-column: 1 / 2;
+    }
+
+    .sidebar {
+        display: flex; /* Mostrar sidebar en desktop */
+        grid-column: 2 / 3;
+    }
+
+    /* Layout para las 4P: 2 columnas con imagen/texto alternado */
+    .p-item {
+        flex-direction: row; /* Cambiar a row en desktop */
+        align-items: flex-start;
+    }
+
+    .p-image-wrapper {
+        width: 40%;
+    }
+
+    .p-text-content {
+        width: 60%;
+    }
+
+    /* Alternar imagen-texto */
+    .p-item.image-left {
+        flex-direction: row; /* Imagen a la izquierda */
+    }
+
+    .p-item.image-right {
+        flex-direction: row-reverse; /* Imagen a la derecha */
+    }
+
+    /* Secciones de Marketing y Fidelización: 2 columnas */
+    .content-block {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .content-image-wrapper {
+        width: 40%;
+    }
+
+    .content-block p {
+        width: 60%;
+        margin-bottom: 0;
+    }
+
+    .section-content:nth-of-type(3) .content-block {
+        flex-direction: row-reverse; /* Para dinamismo extra, imagen derecha */
+    }
+    
+    /* Header en desktop: Centrar y aumentar tamaño */
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .header-content h1 {
+        font-size: 2em;
+    }
+
+    .main-nav ul {
+        justify-content: center;
+        width: 100%;
+        margin-top: 0.5rem;
+    }
+}
+
+/* Ajustes finos para tablet/pantallas medianas (si es necesario) */
+@media (min-width: 550px) and (max-width: 799px) {
+    .main-nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .p-item, .content-block {
+        flex-direction: row;
+        align-items: center;
+    }
+    .p-image-wrapper, .content-image-wrapper {
+        width: 35%;
+    }
+    .p-text-content, .content-block p {
+        width: 65%;
+    }
+}
